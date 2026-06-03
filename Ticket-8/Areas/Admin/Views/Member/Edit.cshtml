@@ -1,0 +1,70 @@
+﻿@model EditVM
+
+<div class="container-fluid py-4">
+    <h1 class="h3 mb-4 text-gray-800">Control Panel</h1>
+
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+            <h5 class="m-0 fw-bold text-primary">Edit Agent</h5>
+            <a asp-area="Admin" asp-controller="Member" asp-action="Index" class="btn btn-secondary btn-sm">
+                <i class="fas fa-arrow-left me-1"></i> Back to List
+            </a>
+        </div>
+        <div class="card-body">
+            <form asp-area="Admin" asp-controller="Member" asp-action="Edit" method="post" enctype="multipart/form-data">
+                <input type="hidden" asp-for="Id" />
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label asp-for="Name" class="form-label fw-semibold">Name</label>
+                        <input asp-for="Name" class="form-control" placeholder="Enter full name" />
+                        <span asp-validation-for="Name" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Description" class="form-label fw-semibold">Position</label>
+                        <input asp-for="Description" class="form-control" placeholder="Enter position" />
+                        <span asp-validation-for="Description" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label fw-semibold">Profile Image</label>
+                        <div class="row g-3 align-items-start">
+                            <div class="col-md-4">
+                                <p class="text-muted small mb-2">Current Image</p>
+                                @if (!string.IsNullOrEmpty(Model.ExistingImage))
+                                {
+                                    <img src="~/uploads/members/@Model.ExistingImage" alt="Current" class="img-thumbnail mb-2" style="max-height:150px;" />
+                                    <p class="text-muted small text-break">@Model.ExistingImage</p>
+                                }
+                                else
+                                {
+                                    <p class="text-muted small">Şəkil yoxdur</p>
+                                }
+                            </div>
+
+                            <div class="col-md-8">
+                                <label asp-for="Image" class="form-label fw-semibold">Upload New Image (optional)</label>
+                                <input asp-for="Image" type="file" accept="image/*" class="form-control" />
+                                <span asp-validation-for="Image" class="text-danger small d-block mt-1"></span>
+                                <small class="text-muted">Boş qoysan mövcud şəkil qalır. JPG, PNG, WEBP — max 3MB</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 d-flex gap-2">
+                    <button type="submit" class="btn btn-primary px-4">
+                        <i class="fas fa-save me-1"></i> Yadda saxla
+                    </button>
+                    <a asp-area="Admin" asp-controller="Member" asp-action="Index" class="btn btn-outline-secondary px-4">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

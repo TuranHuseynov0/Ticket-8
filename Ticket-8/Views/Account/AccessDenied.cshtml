@@ -1,0 +1,10 @@
+@{
+    ViewData["Title"] = "Giriş qadağandır";
+}
+
+<div class="container py-5 text-center">
+    <h2>Giriş icazəsi yoxdur</h2>
+    <p class="text-muted">Bu səhifəyə yalnız Admin roluna malik istifadəçilər daxil ola bilər.</p>
+    <a asp-controller="Account" asp-action="Login" class="btn btn-primary me-2">Giriş</a>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">Ana səhifə</a>
+</div>

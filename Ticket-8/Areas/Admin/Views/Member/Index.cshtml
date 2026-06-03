@@ -1,0 +1,53 @@
+﻿@model HomeVM
+
+<div class="container-fluid py-4">
+    <h1 class="h3 mb-4 text-gray-800">Control Panel</h1>
+
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+            <h5 class="m-0 font-weight-bold text-primary">Agent List</h5>
+            <a class="btn btn-success" asp-area="Admin" asp-controller="Member" asp-action="Create">Create</a>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped table-hover align-middle text-center fs-5" width="100%" cellspacing="0">
+                    <thead class="table-dark">
+                        <tr>
+                            <th class="text-start">Full Name</th>
+                            <th>Position</th>
+                            <th style="width: 220px;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.Members.Any())
+                        {
+                            @foreach (Member member in Model.Members)
+                            {
+                                <tr>
+                                    <td class="text-start fw-bold">@member.Name</td>
+                                    <td>@member.Description</td>
+                                    <td>
+                                        <a class="btn btn-primary btn-sm me-1"
+                                           asp-area="Admin" asp-controller="Member" asp-action="Edit" asp-route-id="@member.Id">Edit</a>
+                                        <form asp-area="Admin" asp-controller="Member" asp-action="Delete" asp-route-id="@member.Id"
+                                              method="post" class="d-inline"
+                                              onsubmit="return confirm('Bu agenti silmək istədiyinizə əminsiniz?');">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="3" class="text-muted">Heç bir agent tapılmadı.</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

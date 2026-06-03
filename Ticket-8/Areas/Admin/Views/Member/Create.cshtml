@@ -1,0 +1,44 @@
+﻿@model CreateVM
+
+<div class="container-fluid py-4">
+    <h1 class="h3 mb-4 text-gray-800">Control Panel</h1>
+
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body">
+            <h5 class="card-title fw-bold text-primary mb-4">Add Worker</h5>
+
+            <form asp-area="Admin" asp-controller="Member" asp-action="Create" method="post" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label asp-for="Name" class="form-label fw-semibold">Name</label>
+                        <input asp-for="Name" class="form-control" placeholder="FullName" />
+                        <span asp-validation-for="Name" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Description" class="form-label fw-semibold">Designation</label>
+                        <input asp-for="Description" class="form-control" placeholder="Description" />
+                        <span asp-validation-for="Description" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-12">
+                        <label asp-for="Image" class="form-label fw-semibold">Image</label>
+                        <input asp-for="Image" type="file" accept="image/*" class="form-control" />
+                        <span asp-validation-for="Image" class="text-danger small d-block mt-1"></span>
+                        <small class="text-muted">JPG, PNG, WEBP — max 3MB</small>
+                    </div>
+                </div>
+
+                <div class="mt-4 d-flex gap-2">
+                    <button type="submit" class="btn btn-primary px-4">Submit</button>
+                    <a class="btn btn-light px-4" asp-area="Admin" asp-controller="Member" asp-action="Index">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
